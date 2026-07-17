@@ -31,6 +31,26 @@ const platforms = [
   { name:'TIDAL', logo:'./assets/platforms/tidal.svg', action:'Play', url:n=>`https://listen.tidal.com/search?q=${encodeURIComponent(n)}` }
 ];
 
+const instagramHandles = {
+  jumpa: ['jumpa275'],
+  'yung-saint-paul': ['yungsaintpaul'],
+  'kani-82': ['kani82'],
+  dilla: ['dilla.mp3'],
+  'sonos-cliq': ['sonos_cliq'],
+  'nya-polo': ['nyaapolo'],
+  rex: ['haramburg'],
+  nimo: ['nimo'],
+  bausa: ['bausashaus'],
+  azet: ['kmn_azet'],
+  apache207: ['apache'],
+  mero: ['mero_428'],
+  'miksu-macloud': ['miksu', 'macloud'],
+  badchieff: ['badchieff'],
+  selmon: ['diggiduwaist'],
+  'lucry-suena': ['prodby_lucry'],
+  reezy: ['reezysupreem']
+};
+
 const app = document.querySelector('#app');
 
 function tickerGroup(isDuplicate = false) {
@@ -153,13 +173,42 @@ function renderArtist(a) {
     </section>
     <section class="story">
       <div class="story-title reveal"><p class="eyebrow">The story · 001</p><div><h2>NO<br/>FILTER.</h2><p>${a.bio}</p></div></div>
-      <div class="story-grid reveal">
-        <div class="story-shot"><img src="${a.img}" alt="${a.name} Story portrait 1" /><span>Portrait / 01</span></div>
-        <div class="story-shot"><img src="${a.img}" alt="${a.name} Story portrait 2" /><span>Detail / 02</span></div>
-        <div class="story-shot"><img src="${a.img}" alt="${a.name} Story portrait 3" /><span>Archive / 03</span></div>
+      <div class="story-grid reveal" data-instagram-feed>
+        <div class="story-shot"><img src="${a.img}" alt="${a.name} Instagram fallback 1" /><span>Instagram / 01</span></div>
+        <div class="story-shot"><img src="${a.img}" alt="${a.name} Instagram fallback 2" /><span>Instagram / 02</span></div>
+        <div class="story-shot"><img src="${a.img}" alt="${a.name} Instagram fallback 3" /><span>Instagram / 03</span></div>
       </div>
     </section>
     <a class="next-artist" href="?artist=${next.slug}"><div><small>Next artist · ${String((index+2)>artists.length?1:index+2).padStart(2,'0')}</small><h2>${next.name}</h2></div><span class="card-arrow">↗</span></a>`;
+  loadInstagramFeed(a);
+}
+
+async function loadInstagramFeed(artist) {
+  const handles = instagramHandles[artist.slug];
+  const feed = document.querySelector('[data-instagram-feed]');
+  if (!feed || !handles?.length) return;
+
+  try {
+    const results = await Promise.all(handles.map(async username => {
+      const response = await fetch(`/api/instagram?username=${encodeURIComponent(username)}`);
+      if (!response.ok) return [];
+      const data = await response.json();
+      return data.media || [];
+    }));
+    const media = results.flat()
+      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+      .slice(0, 3);
+    if (!media.length) return;
+
+    feed.innerHTML = media.map((post, index) => `
+      <a class="story-shot instagram-shot" href="${post.permalink}" target="_blank" rel="noreferrer" aria-label="Open ${artist.name} Instagram post ${index + 1}">
+        <img src="${post.imageUrl}" alt="${artist.name} Instagram post ${index + 1}" loading="lazy" />
+        <span>Instagram / ${String(index + 1).padStart(2, '0')} ↗</span>
+      </a>
+    `).join('');
+  } catch (error) {
+    console.warn('Instagram feed unavailable; using local images.', error);
+  }
 }
 
 function setupHomeInteractions() {

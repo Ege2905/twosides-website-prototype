@@ -216,6 +216,8 @@ button { color: inherit; font: inherit; }
 .story-shot:nth-child(3) img { object-position:25% 65%; transform:scale(1.18); }
 .story-shot:hover img { filter:grayscale(1) contrast(1.12); transform:scale(1.05); }
 .story-shot span { position:absolute; left:18px; bottom:16px; padding:8px 10px; background:rgba(5,5,5,.8); font:9px "DM Mono",monospace; text-transform:uppercase; }
+.instagram-shot img { transition:transform .55s,filter .4s; }
+.instagram-shot:hover img { transform:scale(1.045); filter:grayscale(0) contrast(1.04); }
 .next-artist { display:grid; grid-template-columns:1fr auto; align-items:end; min-height:450px; padding:var(--pad); border-top:1px solid var(--line); }
 .next-artist small { font:10px "DM Mono",monospace; color:var(--acid); text-transform:uppercase; }
 .next-artist h2 { margin:20px 0 0; font-size:clamp(66px,12vw,170px); line-height:.73; letter-spacing:-.09em; text-transform:uppercase; transition:color .3s; }
