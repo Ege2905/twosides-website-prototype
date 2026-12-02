@@ -22,3 +22,5 @@ Danach `http://localhost:4173` öffnen.
 - Lokaler `assets`-Ordner für Brand-, Artist- und Studio-Material
 
 Hinweis: Der Prototyp verwendet vorhandenes Pressebildmaterial der öffentlichen Two-Sides-Webseite, das für den Prototyp lokal unter `assets/` organisiert wurde. Die Streaming-Buttons führen zu den jeweiligen Artist-Suchen und können vor Veröffentlichung durch verifizierte Profil-URLs ersetzt werden.
+
+https://twosides-website-prototype.vercel.app
